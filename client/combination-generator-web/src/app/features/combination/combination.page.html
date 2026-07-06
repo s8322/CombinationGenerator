@@ -1,0 +1,80 @@
+<div class="page">
+  <header class="page-header">
+    <h1>מחולל קומבינציות</h1>
+  </header>
+
+  @if (state.error(); as errorMessage) {
+    <div class="alert-error" role="alert">{{ errorMessage }}</div>
+  }
+
+  @switch (state.screen()) {
+    @case ('start') {
+      <app-start-form (start)="onStart($event)" />
+    }
+
+    @case ('main') {
+      <section class="summary">
+        <p>סך כל הקומבינציות האפשריות: {{ formatInteger(state.totalCount()) }}</p>
+      </section>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="state.loading() || !state.hasNext()"
+          (click)="onNext()"
+        >
+          הבא
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="state.loading()"
+          (click)="onOpenAll()"
+        >
+          כל הקומבינציות
+        </button>
+        <button
+          type="button"
+          class="btn btn-danger"
+          [disabled]="state.loading()"
+          (click)="onReset()"
+        >
+          איפוס
+        </button>
+      </div>
+
+      @if (state.currentCombination()) {
+        <app-current-permutation [combination]="state.currentCombination()" />
+      }
+    }
+
+    @case ('all') {
+      <section class="summary">
+        <p>סך כל הקומבינציות האפשריות: {{ formatInteger(state.totalCount()) }}</p>
+      </section>
+
+      <app-all-permutations
+        [page]="state.latestAllPage()"
+        [totalCount]="state.totalCount()"
+        [loading]="state.loading()"
+        (returnClick)="onReturnFromAll()"
+      />
+
+      @if (state.latestAllPage(); as paged) {
+        <app-pagination
+          [page]="paged.page"
+          [totalPages]="paged.totalPages"
+          [hasNextPage]="paged.hasNextPage"
+          [hasPreviousPage]="paged.hasPreviousPage"
+          [loading]="state.loading()"
+          (pageChange)="onPageChange($event)"
+        />
+      }
+    }
+  }
+
+  @if (state.loading()) {
+    <p class="loading">טוען...</p>
+  }
+</div>

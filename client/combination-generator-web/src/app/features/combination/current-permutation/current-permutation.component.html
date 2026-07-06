@@ -1,0 +1,8 @@
+@if (combination(); as combo) {
+  <section class="current-permutation">
+    <p class="permutation-line">
+      קומבינציה מספר {{ formatInteger(combo.index) }} –
+      <span class="permutation-array" dir="ltr">{{ formatArray(combo.values) }}</span>
+    </p>
+  </section>
+}

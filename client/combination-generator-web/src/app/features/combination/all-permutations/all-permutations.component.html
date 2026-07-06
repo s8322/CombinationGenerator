@@ -1,0 +1,41 @@
+@if (page(); as paged) {
+  <section class="all-permutations">
+    <h2 class="section-title">כל הקומבינציות</h2>
+
+    @if (paged.items.length > 0 && totalCount(); as count) {
+      <p class="range-summary">
+        מציג קומבינציות {{ formatInteger(paged.startIndex) }}–{{ formatInteger(paged.endIndex) }} מתוך {{ formatInteger(count) }}
+      </p>
+    } @else if (paged.items.length === 0) {
+      <p class="empty-message">אין עוד קומבינציות להצגה.</p>
+    }
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>מספר קומבינציה</th>
+            <th>ערכים</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of paged.items; track item.index) {
+            <tr>
+              <td>{{ formatInteger(item.index) }}</td>
+              <td class="array-cell" dir="ltr">{{ formatArray(item.values) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      [disabled]="loading()"
+      (click)="onReturn()"
+    >
+      חזור
+    </button>
+  </section>
+}

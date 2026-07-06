@@ -1,0 +1,12 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.btn-page.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}

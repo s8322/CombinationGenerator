@@ -1,0 +1,53 @@
+<nav class="pagination" aria-label="דפדוף">
+  <button
+    type="button"
+    class="btn btn-page"
+    aria-label="ראשון"
+    [disabled]="loading() || !hasPreviousPage()"
+    (click)="goToFirst()"
+  >
+    ראשון
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-page"
+    aria-label="הקודם"
+    [disabled]="loading() || !hasPreviousPage()"
+    (click)="goToPrevious()"
+  >
+    הקודם
+  </button>
+
+  @for (pageNumber of pageNumbers(); track pageNumber) {
+    <button
+      type="button"
+      class="btn btn-page"
+      [class.active]="pageNumber === page()"
+      [disabled]="loading()"
+      (click)="goTo(pageNumber)"
+    >
+      {{ formatInteger(pageNumber) }}
+    </button>
+  }
+
+  <button
+    type="button"
+    class="btn btn-page"
+    aria-label="הבא"
+    [disabled]="loading() || !hasNextPage()"
+    (click)="goToNext()"
+  >
+    הבא
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-page"
+    aria-label="אחרון"
+    [disabled]="loading() || !hasNextPage()"
+    (click)="goToLast()"
+  >
+    אחרון
+  </button>
+</nav>

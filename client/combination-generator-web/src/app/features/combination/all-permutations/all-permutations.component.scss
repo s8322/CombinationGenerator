@@ -1,0 +1,48 @@
+.all-permutations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.range-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.empty-message {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  text-align: right;
+}
+
+th {
+  background: #f9fafb;
+}
+
+.array-cell {
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  text-align: left;
+}

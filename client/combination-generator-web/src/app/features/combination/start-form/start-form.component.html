@@ -1,0 +1,8 @@
+<form class="start-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="n">הזן n</label>
+  <input id="n" type="number" formControlName="n" min="1" max="20" />
+  @if (form.controls.n.touched && form.controls.n.invalid) {
+    <p class="field-error">יש להזין מספר בין 1 ל-20</p>
+  }
+  <button type="submit" class="btn btn-primary">התחל</button>
+</form>
